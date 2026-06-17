@@ -1,0 +1,79 @@
+<!-- Il tuo collega, probabilmente distratto da un gatto o un pappagallo, ha creato una pagina HTML statica invece di utilizzare React come richiesto.
+ La pagina è già online, quindi non possiamo rifarla da zero. Ora tocca a te trasformarla in una meraviglia interattiva usando React,
+ direttamente all’interno del documento HTML. Segui le milestone e dimostra che anche un errore può diventare un’opportunità per brillare! -->
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I miei animali Preferiti</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- importa react -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <!-- importa reactDOM che serve a montare il dom virtuale di react  -->
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- importa babel che ci permette di scrivere la sintassi jsx dentro l'HTML -->
+    <script src="https://unpkg.com/@babel/standalone@7.20.0/babel.min.js"></script> 
+    <!-- creo il mio componente -->
+    <!-- inserisco text/babel cosi' da poter usare jsx -->
+    <script type="text/babel">
+        const { useState } = React
+        // dichiaro un array con una lista di animali
+        const animals = ['cane', 'gatto', 'topo']
+        const ListaAnimali = () => {
+            return (
+                <details>
+                    <summary>
+                        Animali
+                    </summary>
+                    <ul>
+                        {animals.map((animal, i) => (
+                            <li key={i}>{animal}</li>
+                        ))}
+                    </ul>
+                </details>
+            )
+        }
+
+    </script>
+    <!-- monto il mio componente all'interno di un altro script -->
+    <script type="text/babel">
+        const { createRoot } = ReactDOM;
+        const listaAnimali = document.querySelector('.lista-animali');
+        const root = createRoot(listaAnimali);
+        // passo il componente che voglio renderizzare
+        //  all'interno dell'elemento lista-animali
+        root.render(<ListaAnimali />);
+    </script>
+</head>
+
+<body>
+    <header>
+        <h1>I miei animali Preferiti</h1>
+    </header>
+    <main>
+        <figure>
+            <img src="https://picsum.photos/400/300" alt="Immagine Casuale">
+        </figure>
+        <div class="lista-animali"></div>
+    </main>
+    <footer>
+        <p>Creato con amore da... un collega sbadato! 🐾</p>
+    </footer>
+</body>
+
+</html>
+​
+
+
+<!--
+📌 Milestone 1: Inserire un Componente React
+Monta un componente React all’interno dell’elemento con classe .lista-animali.
+
+Il componente deve includere:
+Un elemento <details> con titolo "Animali", che contiene:
+Una lista <ul> statica che viene creata a partire da un array di stringhe (animals) dove ciascuna stringa rappresenta il nome di un animale.
+
+Obiettivo: Mostrare la struttura base della lista di animali con un <details> che può essere espanso o contratto. -->
