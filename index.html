@@ -20,10 +20,26 @@
     <!-- inserisco text/babel cosi' da poter usare jsx -->
     <script type="text/babel">
         const { useState } = React
-        // dichiaro un array con una lista di animali
-        const animals = ['cane', 'gatto', 'topo']
         const ListaAnimali = () => {
-            return (
+            //importo un array
+            const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
+           
+            //trasformiamo animals in uno useState che inizialmente è un array vuoto
+            const [animals, setAnimals] = useState([])
+
+            //creo la funzione che aggiunge animali random 
+            const addAnimal = () =>{
+                //uso la funzione Math.random che per la lunghezza dell'array mi tira fuori un numero casuale
+                const randomNumber = Math.floor(Math.random() * animalsChoices.length)
+                //dal numero tirato fuori trovo l'animale che corrisponde a quel numero
+                const randomAnimal = animalsChoices[randomNumber]
+                //dall'array corrente ritorno lo spread dell'array corrente e aggiungo l'animale random
+                setAnimals(curr => [...curr, randomAnimal])
+            }
+            return (<>
+            //aggiungo un bottone che all'onClick chiamerà la funzione addAnimal che ci permette di Aggiungere
+            //un animale casuale nell'array
+            <button onClick= {addAnimal}>Aggiungi animale </button>
                 <details>
                     <summary>
                         Animali
@@ -34,7 +50,7 @@
                         ))}
                     </ul>
                 </details>
-            )
+           </> )
         }
 
     </script>
@@ -75,5 +91,16 @@ Monta un componente React all’interno dell’elemento con classe .lista-animal
 Il componente deve includere:
 Un elemento <details> con titolo "Animali", che contiene:
 Una lista <ul> statica che viene creata a partire da un array di stringhe (animals) dove ciascuna stringa rappresenta il nome di un animale.
+    Obiettivo: Mostrare la struttura base della lista di animali con un <details> che può essere espanso o contratto. 
+        
 
-Obiettivo: Mostrare la struttura base della lista di animali con un <details> che può essere espanso o contratto. -->
+    
+    📌 Milestone 2: Aggiungere Animali Casuali
+Trasforma l’array animals usando useState (l’array è inizialmente vuoto).
+Aggiungi un bottone "Aggiungi Animale" sopra il <details>.
+Cliccando il bottone, un animale casuale viene aggiunto alla lista.
+Usa un array predefinito per scegliere casualmente:
+const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
+L’animale selezionato deve essere aggiunto all’interno della lista <ul> come <li>.
+
+Obiettivo: L’utente può vedere gli animali aggiunti dinamicamente nella lista.-->
