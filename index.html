@@ -15,31 +15,59 @@
     <!-- importa reactDOM che serve a montare il dom virtuale di react  -->
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <!-- importa babel che ci permette di scrivere la sintassi jsx dentro l'HTML -->
-    <script src="https://unpkg.com/@babel/standalone@7.20.0/babel.min.js"></script> 
+    <script src="https://unpkg.com/@babel/standalone@7.20.0/babel.min.js"></script>
     <!-- creo il mio componente -->
     <!-- inserisco text/babel cosi' da poter usare jsx -->
     <script type="text/babel">
         const { useState } = React
+        //importo il componente modale
+        function Modal({
+            title,
+            content,
+            show = false,
+            onClose = () => { },
+            onConfirm = () => { }
+        }) {
+            return show && ReactDOM.createPortal(
+                <div className="modal-container">
+                    <div className="modal">
+                        <h2>{title}</h2>
+                        {content}
+                        <div>
+                            <button onClick={onConfirm}>Conferma</button>
+                            <button onClick={onClose}>Annulla</button>
+                        </div>
+                    </div>
+                </div>,
+                document.body
+            )
+        }
         const ListaAnimali = () => {
             //importo un array
             const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
-           
+
             //trasformiamo animals in uno useState che inizialmente è un array vuoto
             const [animals, setAnimals] = useState([])
+            const [show, setShow] = useState(false)
+            const [animalName, setAnimalName] = useState('')
 
             //creo la funzione che aggiunge animali random 
-            const addAnimal = () =>{
-                //uso la funzione Math.random che per la lunghezza dell'array mi tira fuori un numero casuale
-                const randomNumber = Math.floor(Math.random() * animalsChoices.length)
-                //dal numero tirato fuori trovo l'animale che corrisponde a quel numero
-                const randomAnimal = animalsChoices[randomNumber]
-                //dall'array corrente ritorno lo spread dell'array corrente e aggiungo l'animale random
-                setAnimals(curr => [...curr, randomAnimal])
+            const addAnimal = () => {
+                if(!animalName)return;
+                setAnimals(curr =>[...curr, animalName])
+                setAnimalName('')
+                setShow(false)
+                // //uso la funzione Math.random che per la lunghezza dell'array mi tira fuori un numero casuale
+                // const randomNumber = Math.floor(Math.random() * animalsChoices.length)
+                // //dal numero tirato fuori trovo l'animale che corrisponde a quel numero
+                // const randomAnimal = animalsChoices[randomNumber]
+                // //dall'array corrente ritorno lo spread dell'array corrente e aggiungo l'animale random
+                // setAnimals(curr => [...curr, randomAnimal])
             }
-            return (<>
             //aggiungo un bottone che all'onClick chiamerà la funzione addAnimal che ci permette di Aggiungere
-            //un animale casuale nell'array
-            <button onClick= {addAnimal}>Aggiungi animale </button>
+            // un animale casuale nell'array
+            return (<>
+                <button onClick={()=> setShow(true)}>Aggiungi animale </button>
                 <details>
                     <summary>
                         Animali
@@ -50,7 +78,20 @@
                         ))}
                     </ul>
                 </details>
-           </> )
+                <Modal
+                    show={show}
+                    onClose={() => setShow(false)}
+                    onConfirm={addAnimal}
+                    title = 'Aggiungi animale'
+                    content = {
+                        <input
+                        type='text'
+                        value = {animalName}
+                        onChange={event=>setAnimalName(event.target.value)}
+                        />
+                    }
+                />
+            </>)
         }
 
     </script>
@@ -103,4 +144,52 @@ Usa un array predefinito per scegliere casualmente:
 const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
 L’animale selezionato deve essere aggiunto all’interno della lista <ul> come <li>.
 
-Obiettivo: L’utente può vedere gli animali aggiunti dinamicamente nella lista.-->
+Obiettivo: L’utente può vedere gli animali aggiunti dinamicamente nella lista.
+
+📌 Milestone 3: Usare una Modale per Aggiungere Animali
+Partendo da questo componente Modal:
+function Modal({
+      title, 
+      content, 
+      show = false, 
+      onClose = () => {}
+  }){
+      return show && ReactDOM.createPortal(
+          <div className="modal-container">
+              <div className="modal">
+                  <h2>{title}</h2>
+                  <p>{content}</p>
+                  <button onClick={onClose}>Annulla</button>
+              </div>
+          </div>,
+          document.body
+      )
+  }
+.modal-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal{
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+}
+Espandilo affinché:
+
+La vecchia prop content può essere usata per passare un componente qualsiasi.
+Un nuovo div in fondo alla modale contiene il bottone Annulla e un nuovo bottone Conferma.
+Una nuova prop onConfirm si aspetta una funzione per gestire l’azione di conferma.
+Sostituisci l’aggiunta casuale dell’animale con una modale interattiva:
+Cliccando il bottone "Aggiungi Animale," si apre una modale.
+La modale include un input di testo (passato al prop content) per inserire il nome di un animale.
+Conferma: Aggiunge l’animale alla lista e chiude la modale.
+Annulla: Chiude la modale senza modificare la lista.
+
+Obiettivo: L’utente può aggiungere animali specifici utilizzando la modale.
